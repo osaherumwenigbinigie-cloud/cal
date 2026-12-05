@@ -1,0 +1,85 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100vh;            /* ✅ real full-height */
+}
+
+body {
+    display: flex;                /* ✅ activates centering */
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(45deg, #0a0a0a, #3a4452);
+    padding: 1rem;                /* ✅ breathing room on small screens */
+}
+
+.calculator {
+    width: 100%;                  /* ✅ fill available space... */
+    max-width: 340px;             /* ✅ ...but never bigger than this */
+    border: 1px solid #717377;
+    padding: 1.5rem;              /* ✅ was 200px 😱 */
+    border-radius: 16px;
+    background: transparent;
+    box-shadow: 0px 3px 15px rgba(133, 115, 119, 0.5);
+}
+
+input {
+    width: 100%;                  /* ✅ was 35% — too narrow */
+    border: none;
+    padding: 1.25rem;
+    margin-bottom: 1rem;          /* only bottom, not all sides */
+    background: transparent;
+    box-shadow: 0px 3px 15px rgba(84, 84, 84, 0.1);
+    font-size: 2.25rem;           /* ✅ rem scales with device */
+    text-align: right;
+    cursor: pointer;
+    color: #ffffff;
+    outline: none;
+}
+
+input::placeholder {
+    color: #ffffff;
+}
+
+/* ✅ Each row becomes a 4-column grid that shrinks to fit */
+.calculator > div {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.calculator > div:last-child {
+    margin-bottom: 0;
+}
+
+button {
+    border: none;
+    width: 100%;                  /* ✅ fills its grid cell */
+    aspect-ratio: 1 / 1;          /* ✅ always square */
+    margin: 0;                    /* ✅ grid gap handles spacing now */
+    border-radius: 50%;
+    background: transparent;
+    color: #ffffff;
+    font-size: 1.25rem;
+    box-shadow: -8px -8px 15px rgba(225, 225, 225, 0.1);
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+button:active {
+    transform: scale(0.95);       /* nice touch feedback */
+}
+
+.equalBtn {
+    background-color: #fb7c14;
+}
+
+.operator {
+    color: #6dee0a;
+}
